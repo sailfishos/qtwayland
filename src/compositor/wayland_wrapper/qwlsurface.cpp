@@ -541,7 +541,7 @@ void Surface::surface_commit(Resource *)
     m_frameCallbacks << m_pendingFrameCallbacks;
     m_pendingFrameCallbacks.clear();
 
-    m_inputRegion = m_pending.inputRegion.intersected(QRect(QPoint(), m_size));
+    m_inputRegion = m_pending.inputRegion; // Input region is in surface-local coordinates,
 
     emit m_waylandSurface->redraw();
 }
